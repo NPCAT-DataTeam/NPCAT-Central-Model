@@ -1,20 +1,3 @@
-function GetTagsAtDate =
-		        ( studentId : INT ) =>
-					VAR checkdate = [Dynamic Max Date]
-					RETURN
-		            CALCULATETABLE (
-		                SELECTCOLUMNS (
-		                    FILTER (
-		                        Demographics,
-		                        Demographics[Person Unique ID] = studentId &&
-		                        Demographics[Tag Start Date] <= checkDate &&
-		                        ( ISBLANK ( Demographics[Tag End Date] ) || Demographics[Tag End Date] >= checkDate )
-		                    ),
-		                    "Tag", Demographics[Tag]
-		                )
-		            )
-	lineageTag: 51510baa-f5c4-420f-aeae-f362d827e69b
-
 function SELECTEDPERIODREF = ```
 		(
 		    BaseMeasure : EXPR
